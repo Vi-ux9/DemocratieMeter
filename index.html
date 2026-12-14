@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+HANDLEIDING DEMOCRATIEMETER
+- Vragen en categorieën: zoek naar const categories.
+- Categoriegewichten: pas weight aan. Alle gewichten samen moeten 100 zijn.
+- Antwoordteksten: zoek naar const labels. Laat de punten 0 t/m 4 staan.
+- Kleuren: pas de CSS-waarden aan in :root (bijvoorbeeld --purple en --bg).
+- Eindclassificatie: zoek naar function getBand(score).
+- Berekening: zoek naar RESULTATEN BEREKENEN.
+- Na wijzigen: Ctrl+S in de editor en Ctrl+R in Chrome.
+Maak eerst een kopie voordat je grote wijzigingen doet.
+-->
+
+
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DemocratieMeter</title>
+<!-- CSS bepaalt de vormgeving: kleuren, lettertypes, afstanden, kaders en balken. -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<!-- HEADER: titel en introductietekst bovenaan de website. -->
+<header class="hero"><div class="eyebrow">Onderzoeksinstrument · Democratie en rechtsstaat</div><h1>DEMOCRATIEMETER</h1><p>Hoe democratisch is een land? Beantwoord 18 vragen en bekijk direct de scores per categorie en de algemene democratiescore.</p></header>
+<section class="panel">
+<h2>1. Kies een land</h2><p class="sub">Klik op een land op de interactieve wereldbol of zoek de naam van een land.</p>
+<input id="country" type="hidden" value="">
+<div class="country-picker">
+  <div class="picker-heading">
+    <div><h3>Interactieve wereldbol</h3><p>Draai de wereldbol en klik op een land, of gebruik de zoekbalk.</p></div>
+    <span class="step-tag">Stap 1 van 2</span>
+  </div>
+  <div class="globe-layout">
+    <div class="globe-frame">
+      <div id="worldGlobe"><div class="globe-loading">De wereldbol wordt geladen...</div></div>
+      <div class="globe-caption">Sleep om te draaien · Scroll om in of uit te zoomen</div>
+    </div>
+    <div class="country-tools">
+      <div class="tool-label">
+        <label for="countrySearch">Zoek een land</label>
+        <div class="country-search-wrap">
+          <input id="countrySearch" type="search" placeholder="Typ bijvoorbeeld: Nederland" autocomplete="off" aria-autocomplete="list" aria-controls="countryOptions" aria-expanded="false">
+          <button class="country-dropdown-toggle" id="countryDropdownToggle" type="button" aria-label="Toon alle landen" aria-expanded="false">▾</button>
+          <div class="country-dropdown" id="countryOptions" role="listbox" aria-label="Alle landen"></div>
+        </div>
+        <div class="country-validation" id="countryValidation" role="status" aria-live="polite"></div>
+      </div>
+      <p class="country-hint">Begin met typen en kies een land uit de suggesties, of klik rechtstreeks op de wereldbol.</p>
+      <div class="selected-country"><span>Geselecteerd land</span><strong id="selectedCountryName">Nog geen land gekozen</strong></div>
+      <p class="country-hint">Na je keuze verschijnt de vragenlijst hieronder.</p>
+    </div>
+  </div>
+</div>
+</section>
+<!-- VRAGENLIJST: JavaScript plaatst alle vragen in het element met id="questions". -->
+<section class="panel questions-panel" id="questionPanel" style="display:none">
+<h2>2. Vragenlijst</h2><p class="sub">Kies per vraag één antwoord. Een hogere score betekent dat het land sterker voldoet aan dit democratische kenmerk.</p>
+<div class="progressrow"><span id="progressText">0 van 18 vragen beantwoord</span><span id="progressPct">0%</span></div><div class="progress"><div id="progressBar"></div></div>
+<div id="questions"></div>
+<div class="error" id="error">Selecteer eerst een land en beantwoord daarna alle 18 vragen.</div>
+<div class="actions"><button class="btn primary" id="showResults">Bekijk mijn resultaten</button><button class="btn secondary" id="reset">Alles wissen</button></div>
+</section>
+<!-- RESULTATEN: deze sectie is eerst verborgen en verschijnt na het berekenen. -->
+<section class="panel results" id="results">
+<h2>3. Rapport van het onderzoek</h2><div class="report-top"><div class="eyebrow">DemocratieMeter · Landenrapport</div><h3 id="reportCountryTitle">Landrapport</h3><p id="resultCountry"></p></div>
+<div class="scorehero"><div class="score-copy"><div class="eyebrow">Algemene democratiescore</div><div class="pill" id="classification">Resultaat</div></div><div><span class="big" id="totalScore">0</span><span class="unit"> / 100</span></div></div>
+<h2 style="font-size:19px;margin:22px 0 12px">Scores per categorie</h2><div class="resultgrid" id="categoryResults"></div>
+<div class="conclusion"><strong>Conclusie</strong><p id="conclusionText" style="margin:6px 0 0"></p></div>
+<p class="small" style="margin-top:16px">Let op: dit is een zelfgemaakt schoolinstrument. De score is een indicatie op basis van de gekozen vragen en antwoorden, geen officiële internationale democratie-index. Controleer je antwoorden met betrouwbare bronnen.</p>
+<div class="actions"><button class="btn primary" onclick="window.print()">Print / bewaar als PDF</button><button class="btn secondary" id="editAnswers">Antwoorden aanpassen</button><button class="btn secondary" id="newTest">Nieuwe test</button></div>
+</section>
+<div class="footer">DEMOCRATIEMETER · Een hulpmiddel om democratische kenmerken te onderzoeken</div>
+</div>
+<script src="js/app.js"></script>
+
+<!-- Interactieve 3D-wereldbol en zoekfunctie voor landen. -->
+<script src="js/globe-data.js"></script>
+
+</body>
+</html>
