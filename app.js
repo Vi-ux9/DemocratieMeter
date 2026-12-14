@@ -53,6 +53,71 @@ function getBand(score){if(score>=80)return ['Sterke democratie','Het land scoor
    Antwoorden worden per categorie omgerekend naar een percentage.
    Daarna wordt het percentage vermenigvuldigd met het gewicht.
    De gewogen categoriepunten vormen samen de score op 100. */
+
+
+// ========================================
+// ПЛАВНАЯ ПРОКРУТКА К НУЖНОМУ ЭЛЕМЕНТУ
+// ========================================
+
+let reportScrollFrame = null;
+
+function smoothScrollToElement(element, duration = 2600) {
+
+    // Останавливаем предыдущую анимацию, если она ещё работает
+    if (reportScrollFrame) {
+        cancelAnimationFrame(reportScrollFrame);
+    }
+
+    // Начальная позиция страницы
+    const start = window.scrollY;
+
+    // Конечная позиция: начало отчёта
+    const target = Math.max(
+        0,
+        start + element.getBoundingClientRect().top - 24
+    );
+
+    const distance = target - start;
+    let startTime = null;
+
+    // Отключаем другие варианты автоматической прокрутки
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    function animate(timestamp) {
+
+        if (startTime === null) {
+            startTime = timestamp;
+        }
+
+        // Прогресс анимации от 0 до 1
+        const progress = Math.min(
+            (timestamp - startTime) / duration,
+            1
+        );
+
+        // Плавное ускорение и замедление
+        const eased = progress < 0.5
+            ? 4 * progress * progress * progress
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+        // Перемещение страницы
+        window.scrollTo(
+            0,
+            start + distance * eased
+        );
+
+        // Продолжаем анимацию
+        if (progress < 1) {
+            reportScrollFrame = requestAnimationFrame(animate);
+        } else {
+            reportScrollFrame = null;
+            document.documentElement.style.scrollBehavior = '';
+        }
+    }
+
+    reportScrollFrame = requestAnimationFrame(animate);
+}
+
 document.getElementById('showResults').addEventListener('click',()=>{const country=document.getElementById('country').value.trim();const err=document.getElementById('error');if(!country||answered()!==18){err.style.display='block';const first=document.querySelector('input[type=radio]:not(:checked)');if(!country)document.getElementById('country').focus();else if(first)first.scrollIntoView({behavior:'smooth',block:'center'});return}err.style.display='none';let total=0;const scores=[];categories.forEach((cat,ci)=>{let sum=0;cat.questions.forEach((q,qi)=>{sum+=Number(document.querySelector(`input[name="q${ci}_${qi}"]:checked`).value)});const pct=sum/(cat.questions.length*4)*100;const weighted=pct/100*cat.weight;total+=weighted;scores.push({name:cat.name,weight:cat.weight,weighted,pct})});const rounded=Math.round(total);const [band,desc]=getBand(rounded);document.getElementById('reportCountryTitle').textContent='Democratie in '+country;document.getElementById('resultCountry').textContent='Onderzocht land: '+country;document.getElementById('totalScore').textContent=rounded;document.getElementById('classification').textContent=band;document.getElementById('conclusionText').textContent=`${country} behaalt ${rounded} van de 100 punten en valt in de categorie “${band}”. ${desc} Bekijk de scores per categorie om te zien waar het land relatief sterk of zwak scoort.`;document.getElementById('categoryResults').innerHTML=scores.map(s=>`<div class="resultcard"><div class="rhead"><span>${s.name}</span><span class="rscore">${s.weighted.toFixed(1).replace('.',',')} / ${s.weight}</span></div><div class="bar"><div style="width:${s.pct}%"></div></div><div class="rmeta">${Math.round(s.pct)}% van de punten in deze categorie · Gewicht in totaalscore: ${s.weight}%</div></div>`).join('');const report=document.getElementById('results');report.style.display='block';report.classList.remove('is-visible');requestAnimationFrame(()=>requestAnimationFrame(()=>report.classList.add('is-visible')));setTimeout(()=>smoothScrollToElement(report,2600),160)});
 /* KNOP 'ANTWOORDEN AANPASSEN':
    Verbergt het resultaat en brengt de gebruiker terug naar de vragen.
