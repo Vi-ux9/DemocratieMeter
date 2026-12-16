@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DemocratieMeter — Admin</title>
+
+    <!-- Стили админ-панели -->
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Библиотека Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Наш JavaScript -->
+    <script src="admin.js" defer></script>
+</head>
+<body>
+
+    <main class="container">
+
+        <!-- Заголовок -->
+        <header class="header">
+            <div class="logo">DEMOCRATIEMETER</div>
+            <span class="admin-label">ADMINISTRATION</span>
+        </header>
+
+        <!-- Форма входа -->
+        <section id="loginSection" class="login-card">
+
+            <h1>Admin Login</h1>
+            <p>Log in to access the administration panel.</p>
+
+            <form id="loginForm">
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="admin@example.com"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Your password"
+                    required
+                >
+
+                <button type="submit" id="loginButton">
+                    Sign in
+                </button>
+
+            </form>
+
+            <p id="loginMessage" class="message"></p>
+
+        </section>
+
+        <!-- Административная панель -->
+        <section id="adminSection" class="admin-card" hidden>
+
+            <div class="panel-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your administration panel.</p>
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    Log out
+                </button>
+            </div>
+
+            <div class="welcome-box">
+                <h2>Administrator access granted</h2>
+                <p>You are successfully authenticated.</p>
+            </div>
+
+            <div class="admin-info">
+                <span>Account:</span>
+                <strong id="adminEmail"></strong>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
